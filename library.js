@@ -54,7 +54,8 @@
     'TikTok Rants Are Some Of The Worst Content On The Internet... - Sugarrushsean (480p).mp4': '0fTX310YftI',
     'Using Kids To Click This Is Genuinely Concerning... - Sugarrushsean (480p).mp4': 'J1Lx12c63Fc',
     'Yumeshippers Are Insane For Finding This Attractive... - Sugarrushsean (480p).mp4': 'A2qt8ZTv6Yw',
-    'Dumbass AI Responses 🎉.mp4': 'X0bMXs-mbrY'
+    'Dumbass AI Responses 🎉.mp4': 'X0bMXs-mbrY',
+    '3 Idiots laugh at name soundalikes.mp4': 'lv9uCcFzr-M'
   };
 
   // These two show "Sorry, this content is age-restricted" in every embed.
@@ -69,6 +70,7 @@
     'Roblox and Discord are Absolutely Disgusting Right Now....mp4': 'No Text To Speech',
     'The Streamer Who Threatened A Minor.mp4': 'Turkey Tom',
     'Installing Windows 11 on a MacBook Pro from 2007....mp4': 'Metrabyte',
+    '3 Idiots laugh at name soundalikes.mp4': 'NagolSpike',
     'im-disappointed-in-discord.mp4': 'No Text To Speech'
   };
 
@@ -131,7 +133,8 @@
     "Using Kids To Click This Is Genuinely Concerning... - Sugarrushsean (480p).mp4",
     "Installing Windows 11 on a MacBook Pro from 2007....mp4",
     "Yumeshippers Are Insane For Finding This Attractive... - Sugarrushsean (480p).mp4",
-    "Dumbass AI Responses 🎉.mp4"
+    "Dumbass AI Responses 🎉.mp4",
+    "3 Idiots laugh at name soundalikes.mp4"
   ];
 
   window.VIDEO_LIBRARY = files.map(makeVideo);
