@@ -56,7 +56,10 @@
     'Yumeshippers Are Insane For Finding This Attractive... - Sugarrushsean (480p).mp4': 'A2qt8ZTv6Yw',
     'Dumbass AI Responses 🎉.mp4': 'X0bMXs-mbrY',
     '3 Idiots laugh at name soundalikes.mp4': 'lv9uCcFzr-M',
-    'Idiots Laughing At More Name Soundalike Memes.mp4': 'wqGbq9A_fcw'
+    'Idiots Laughing At More Name Soundalike Memes.mp4': 'wqGbq9A_fcw',
+    'How to Hide a Wii (U) in a Computer.mp4': 'GgD1J7yg7L0',
+    'Installing SteamOS on a Cardboard Box.mp4': 'kghIsF_ecaU',
+    'Installing macOS 26 on a SWOLLEN MacBook from 2013....mp4': 'Y7fRw3TC7ew'
   };
 
   // These two show "Sorry, this content is age-restricted" in every embed.
@@ -73,6 +76,9 @@
     'Installing Windows 11 on a MacBook Pro from 2007....mp4': 'Metrabyte',
     '3 Idiots laugh at name soundalikes.mp4': 'NagolSpike',
     'Idiots Laughing At More Name Soundalike Memes.mp4': 'Chez',
+    'How to Hide a Wii (U) in a Computer.mp4': 'Bringus Studios',
+    'Installing SteamOS on a Cardboard Box.mp4': 'Bringus Studios',
+    'Installing macOS 26 on a SWOLLEN MacBook from 2013....mp4': 'MetraByte',
     'im-disappointed-in-discord.mp4': 'No Text To Speech'
   };
 
@@ -137,7 +143,10 @@
     "Yumeshippers Are Insane For Finding This Attractive... - Sugarrushsean (480p).mp4",
     "Dumbass AI Responses 🎉.mp4",
     "3 Idiots laugh at name soundalikes.mp4",
-    "Idiots Laughing At More Name Soundalike Memes.mp4"
+    "Idiots Laughing At More Name Soundalike Memes.mp4",
+    "How to Hide a Wii (U) in a Computer.mp4",
+    "Installing SteamOS on a Cardboard Box.mp4",
+    "Installing macOS 26 on a SWOLLEN MacBook from 2013....mp4"
   ];
 
   window.VIDEO_LIBRARY = files.map(makeVideo);
