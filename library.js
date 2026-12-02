@@ -55,7 +55,8 @@
     'Using Kids To Click This Is Genuinely Concerning... - Sugarrushsean (480p).mp4': 'J1Lx12c63Fc',
     'Yumeshippers Are Insane For Finding This Attractive... - Sugarrushsean (480p).mp4': 'A2qt8ZTv6Yw',
     'Dumbass AI Responses 🎉.mp4': 'X0bMXs-mbrY',
-    '3 Idiots laugh at name soundalikes.mp4': 'lv9uCcFzr-M'
+    '3 Idiots laugh at name soundalikes.mp4': 'lv9uCcFzr-M',
+    'Idiots Laughing At More Name Soundalike Memes.mp4': 'wqGbq9A_fcw'
   };
 
   // These two show "Sorry, this content is age-restricted" in every embed.
@@ -71,6 +72,7 @@
     'The Streamer Who Threatened A Minor.mp4': 'Turkey Tom',
     'Installing Windows 11 on a MacBook Pro from 2007....mp4': 'Metrabyte',
     '3 Idiots laugh at name soundalikes.mp4': 'NagolSpike',
+    'Idiots Laughing At More Name Soundalike Memes.mp4': 'Chez',
     'im-disappointed-in-discord.mp4': 'No Text To Speech'
   };
 
@@ -134,7 +136,8 @@
     "Installing Windows 11 on a MacBook Pro from 2007....mp4",
     "Yumeshippers Are Insane For Finding This Attractive... - Sugarrushsean (480p).mp4",
     "Dumbass AI Responses 🎉.mp4",
-    "3 Idiots laugh at name soundalikes.mp4"
+    "3 Idiots laugh at name soundalikes.mp4",
+    "Idiots Laughing At More Name Soundalike Memes.mp4"
   ];
 
   window.VIDEO_LIBRARY = files.map(makeVideo);
