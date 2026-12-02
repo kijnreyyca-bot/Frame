@@ -100,7 +100,7 @@
     'I Tricked Discord Bots into Leaking their Password..mp4': 'No Text To Speech',
     'Roblox and Discord are Absolutely Disgusting Right Now....mp4': 'No Text To Speech',
     'The Streamer Who Threatened A Minor.mp4': 'Turkey Tom',
-    'Installing Windows 11 on a MacBook Pro from 2007....mp4': 'Metrabyte',
+    'Installing Windows 11 on a MacBook Pro from 2007....mp4': 'MetraByte',
     '3 Idiots laugh at name soundalikes.mp4': 'NagolSpike',
     'Idiots Laughing At More Name Soundalike Memes.mp4': 'Chez',
     'How to Hide a Wii (U) in a Computer.mp4': 'Bringus Studios',
@@ -136,25 +136,37 @@
     'Turning my Steam Deck into an Android Tablet.mp4': 'MetraByte'
   };
 
-  const specialCategories = {
+  const categoryOverrides = {
     'AnalogHorrorIceberg.mp4': 'Analog Horror',
     'im-disappointed-in-discord.mp4': 'Discord'
   };
 
-  const categoryFor = name => specialCategories[name]
-    || (/sugarrushsean/i.test(name) ? 'Sugarrushsean' : 'Other');
+  const technologyChannels = new Set(['MetraByte', 'Bringus Studios']);
+  const comedyChannels = new Set(['NagolSpike', 'Chez']);
+  const commentaryChannels = new Set(['Sugarrushsean', 'No Text To Speech', 'Turkey Tom']);
 
   const channelFor = name => channels[name] || 'Sugarrushsean';
 
+  const categoryFor = name => {
+    const channel = channelFor(name);
+    return categoryOverrides[name]
+      || (technologyChannels.has(channel) ? 'Technology'
+      : comedyChannels.has(channel) ? 'Comedy'
+      : commentaryChannels.has(channel) ? 'Commentary'
+      : 'Other');
+  };
+
   const makeVideo = name => {
     const needsMp4 = mp4Only.has(name);
+    const channel = channelFor(name);
     return {
       title: titleFromFilename(name),
       youtubeId: youtubeIds[name] || '',
       mp4: needsMp4 ? `${mediaBase}${encodeURIComponent(name)}` : '',
+      channel,
       description: needsMp4
-        ? `${channelFor(name)} · age-restricted on YouTube`
-        : channelFor(name),
+        ? `${channel} · age-restricted on YouTube`
+        : channel,
       category: categoryFor(name)
     };
   };

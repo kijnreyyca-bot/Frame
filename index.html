@@ -30,7 +30,7 @@ window.addEventListener('unhandledrejection', function (event) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -59,7 +59,10 @@ window.addEventListener('unhandledrejection', function (event) {
 <aside class="sidebar" aria-label="Video library">
   <div class="side-head"><div><div class="eyebrow">YOUR COLLECTION</div><h2>Library</h2></div><div class="library-actions"><div id="list-count" class="count"></div><button class="collapse-toggle" id="library-toggle" type="button" aria-expanded="true" aria-controls="library-content"><span class="toggle-label">Hide videos</span><span class="collapse-icon" aria-hidden="true">⌃</span></button></div></div>
   <div class="library-content" id="library-content">
-    <input class="search" id="filter" type="search" placeholder="Filter videos…" aria-label="Filter the video library">
+    <div class="library-filters">
+      <input class="search" id="filter" type="search" placeholder="Filter videos…" aria-label="Filter the video library">
+      <select class="channel-filter" id="channel-filter" aria-label="Filter by channel"></select>
+    </div>
     <div class="tabs" id="library-tabs" role="tablist" aria-label="Video categories"></div>
     <div class="list" id="video-list"></div>
     <div class="library-note"><strong>Streamed from YouTube</strong>Videos play through a privacy-enhanced YouTube embed, and age-restricted ones fall back to the original file. The list lives in <code>library.js</code>, so it loads instantly anywhere the site is published.</div>
@@ -80,7 +83,7 @@ window.addEventListener('unhandledrejection', function (event) {
   <textarea class="debug-text" id="debug-text" readonly spellcheck="false" aria-label="Debug report text"></textarea>
   <div class="debug-actions"><button class="debug-copy" id="debug-copy" type="button">Copy report</button><button class="debug-done" id="debug-done" type="button">Close</button></div>
 </dialog>
-<script src="library.js?v=6"></script>
+<script src="library.js?v=7"></script>
 <script>
 (() => {
   'use strict';
@@ -94,10 +97,13 @@ window.addEventListener('unhandledrejection', function (event) {
   const count = document.querySelector('#library-count');
   const listCount = document.querySelector('#list-count');
   const tabs = document.querySelector('#library-tabs');
+  const channelFilter = document.querySelector('#channel-filter');
   const libraryToggle = document.querySelector('#library-toggle');
   const libraryContent = document.querySelector('#library-content');
   let activeIndex = -1;
   let activeCategory = 'All';
+  let activeChannel = 'All';
+  let channelOptionsKey = '';
   const clean = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
   const safeMp4 = value => {
@@ -144,14 +150,27 @@ window.addEventListener('unhandledrejection', function (event) {
       return `<button class="tab" type="button" role="tab" data-category="${clean(category)}" aria-selected="${activeCategory === category}">${clean(category)}<span class="tab-count">${categoryCount}</span></button>`;
     }).join('');
   }
+  function renderChannelFilter() {
+    const channelsInLibrary = ['All', ...new Set(library.map(item => item.channel || 'Unknown').sort((a, b) => a.localeCompare(b)))];
+    if (!channelsInLibrary.includes(activeChannel)) activeChannel = 'All';
+    const key = channelsInLibrary.join('\u0000');
+    if (key !== channelOptionsKey) {
+      channelOptionsKey = key;
+      channelFilter.innerHTML = channelsInLibrary.map(channel => `<option value="${clean(channel)}">${clean(channel === 'All' ? 'All channels' : channel)}</option>`).join('');
+    }
+    channelFilter.value = activeChannel;
+  }
   function render() {
     renderTabs();
+    renderChannelFilter();
     const query = filter.value.trim().toLowerCase();
     const matches = library.map((item, index) => ({item,index})).filter(({item}) => {
       const categoryMatches = activeCategory === 'All' || (item.category || 'Other') === activeCategory;
-      return categoryMatches && `${item.title} ${item.description}`.toLowerCase().includes(query) && playable(item);
+      const channelMatches = activeChannel === 'All' || (item.channel || 'Unknown') === activeChannel;
+      const searchText = `${item.title} ${item.description} ${item.category || 'Other'} ${item.channel || ''}`.toLowerCase();
+      return categoryMatches && channelMatches && searchText.includes(query) && playable(item);
     });
-    list.innerHTML = matches.length ? matches.map(({item,index}) => `<button class="video-row${activeIndex === index ? ' active' : ''}" type="button" data-index="${index}"><span class="thumb" aria-hidden="true">▶</span><span class="video-info"><span class="video-title">${clean(item.title || 'Untitled video')}</span><span class="video-desc">${clean(item.description || 'YouTube video')}</span></span></button>`).join('') : '<div class="empty"><strong>No videos found</strong>Try another category or search.</div>';
+    list.innerHTML = matches.length ? matches.map(({item,index}) => `<button class="video-row${activeIndex === index ? ' active' : ''}" type="button" data-index="${index}"><span class="thumb" aria-hidden="true">▶</span><span class="video-info"><span class="video-title">${clean(item.title || 'Untitled video')}</span><span class="video-meta"><span class="video-label video-label-category">${clean(item.category || 'Other')}</span><span class="video-label video-label-channel">${clean(item.channel || 'Unknown')}</span></span></span></button>`).join('') : '<div class="empty"><strong>No videos found</strong>Try another category or search.</div>';
     count.textContent = `${library.length} ${library.length === 1 ? 'video' : 'videos'}`;
     listCount.textContent = `${matches.length} shown`;
   }
@@ -171,7 +190,7 @@ window.addEventListener('unhandledrejection', function (event) {
     if (mp4) showMp4(item, autoplay);
     else showYouTube(item, autoplay);
     title.textContent = item.title || 'Untitled video';
-    description.textContent = item.description || 'YouTube video';
+    description.textContent = [item.category, item.description].filter(Boolean).join(' · ') || 'YouTube video';
     pageTitle.textContent = item.title || 'Untitled video';
     render();
   }
@@ -180,6 +199,10 @@ window.addEventListener('unhandledrejection', function (event) {
     if (button) play(Number(button.dataset.index));
   });
   filter.addEventListener('input', render);
+  channelFilter.addEventListener('change', () => {
+    activeChannel = channelFilter.value || 'All';
+    render();
+  });
   tabs.addEventListener('click', event => {
     const tab = event.target.closest('[data-category]');
     if (!tab) return;
